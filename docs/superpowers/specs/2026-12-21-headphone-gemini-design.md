@@ -2,11 +2,11 @@
 
 ## Trạng thái
 
-Bản thiết kế chờ người dùng duyệt trước khi viết mã ứng dụng. Repository được cung cấp là `https://github.com/TheNghiazz/exam-supporter.git` và đang trống khi kiểm tra ban đầu.
+Người dùng đã duyệt thiết kế và yêu cầu tiếp tục triển khai, đồng thời mở rộng thành tai nghe tương thích của mọi hãng. Repository được cung cấp là `https://github.com/TheNghiazz/exam-supporter.git` và đang trống khi kiểm tra ban đầu.
 
 ## Mục tiêu đã thống nhất
 
-- App phục vụ cá nhân trên iPhone, sử dụng tai nghe Baseus BP1 Bass ANC.
+- App phục vụ cá nhân trên iPhone, sử dụng tai nghe Bluetooth tương thích của mọi hãng.
 - Người dùng mở sẵn app, giữ màn hình sáng và để điện thoại ở xa trong phạm vi Bluetooth.
 - Dùng mic tai nghe để thu từng câu hỏi, chuyển thành văn bản rồi gửi Gemini API.
 - Mong muốn dùng Gemini Helium với mức suy luận High.
@@ -25,7 +25,7 @@ App có chế độ theo dõi thay đổi âm lượng, chế độ nhận remot
 
 Theo dõi âm lượng chỉ phản ánh giá trị âm lượng đầu ra. Không được khẳng định đó là sự kiện cảm biến chạm, nút tai nghe hoặc là nguồn duy nhất gây thay đổi. Khi âm lượng đã tối đa, thao tác tăng tiếp có thể không làm thay đổi giá trị. Khi âm lượng đầu ra thay đổi do nguồn khác, app có thể nhận nhầm. Không tự khôi phục mức âm lượng vì việc đó thay đổi lựa chọn nghe của người dùng và có thể tạo thêm sự kiện.
 
-Remote media commands được tiếp nhận theo cơ chế điều phối của iOS. Việc app đang hiển thị không bảo đảm app nhận mọi lệnh của phụ kiện. Không phát âm thanh im lặng liên tục để giả lập phiên media. Không tuyên bố đã đọc được dữ liệu cảm biến Baseus.
+Remote media commands được tiếp nhận theo cơ chế điều phối của iOS. Việc app đang hiển thị không bảo đảm app nhận mọi lệnh của phụ kiện. Không phát âm thanh im lặng liên tục để giả lập phiên media. Không tuyên bố đã đọc được dữ liệu cảm biến tai nghe.
 
 ### Các lựa chọn còn lại
 
@@ -114,21 +114,22 @@ Không có quyền xem hoặc sử dụng thông tin ký cho đến khi người
 - Tests Gemini client bằng URLProtocol giả lập, không gọi API trả phí trong CI.
 - Xác nhận yêu cầu độc lập không chứa lượt hội thoại trước và log không chứa key hoặc nội dung lời nói.
 - Kiểm tra workflow tạo được archive và IPA có ký khi thông tin ký hợp lệ.
-- Người dùng thử Baseus trên iPhone thật sau khi tải IPA. Simulator và CI không thể xác nhận tín hiệu tai nghe Bluetooth thực tế.
+- Người dùng thử tai nghe trên iPhone thật sau khi tải IPA. Simulator và CI không thể xác nhận tín hiệu tai nghe Bluetooth thực tế.
 - Thử mic tai nghe, âm lượng tối đa, đổi audio route, ngắt kết nối, cuộc gọi đến, tạm dừng đọc và thao tác lặp nhanh.
 
 ## Tiêu chí nghiệm thu
 
-Một cách kích hoạt được kiểm chứng với Baseus trên iPhone thật. Thu đúng mic, gửi một câu hỏi độc lập, báo khi có kết quả và chỉ đọc sau thao tác tiếp theo. Tạm dừng và đọc tiếp hoạt động. Không thu mic liên tục khi chờ. Không có bí mật trong repository hoặc artifact.
+Một cách kích hoạt được kiểm chứng với tai nghe thực tế trên iPhone thật. Thu đúng mic, gửi một câu hỏi độc lập, báo khi có kết quả và chỉ đọc sau thao tác tiếp theo. Tạm dừng và đọc tiếp hoạt động. Không thu mic liên tục khi chờ. Không có bí mật trong repository hoặc artifact.
 
 ## Ngoài phạm vi
 
-Điều khiển giao diện app Gemini, Gemini Live, truy cập trực tiếp cảm biến Baseus, đánh thức từ app đã bị đóng, giữ lịch sử, tài khoản nhiều người dùng, server riêng, bỏ qua câu trả lời qua tai nghe và cam kết giảm pin chưa đo lường.
+Điều khiển giao diện app Gemini, Gemini Live, truy cập trực tiếp cảm biến tai nghe, đánh thức từ app đã bị đóng, giữ lịch sử, tài khoản nhiều người dùng, server riêng, bỏ qua câu trả lời qua tai nghe và cam kết giảm pin chưa đo lường.
 
 ## Những điểm cần xác nhận bằng triển khai và thử nghiệm
 
-- Tín hiệu Baseus gửi được ở từng trạng thái của audio session.
+- Tín hiệu tai nghe gửi được ở từng trạng thái của audio session.
 - Loại chứng chỉ, profile và quyền cài trên iPhone cụ thể.
 - Model Gemini thực tế tài khoản API được truy cập và schema chính thức tại thời điểm viết mã.
 
 Các điểm trên là hạng mục kiểm chứng cụ thể. Chúng không được coi là tính năng đã hoạt động khi chỉ hoàn thành mã nguồn hoặc CI.
+
