@@ -2,12 +2,74 @@ name: iOS build
 on:
   push:
   workflow_dispatch:
+    inputs:
+      sign:
+        description: 'Sign IPA using repository secrets'
+        type: boolean
+        default: false
 permissions:
   contents: read
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   verify:
     runs-on: macos-15
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - name: Core tests
-        run: swift test
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Validate shell scripts
+        run: for script in scripts/*.sh; do bash -n "$script"; done
+      - name: Core and simulator tests
+        run: bash scripts/ci-test.sh
+      - name: Build unsigned IPA
+        run: bash scripts/package-unsigned.sh
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: HeadphoneAI-unsigned-${{ github.run_number }}
+          path: |
+            build/HeadphoneAI-unsigned.ipa
+            docs/INSTALL.md
+          retention-days: 7
+          if-no-files-found: error
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-${{ github.run_number }}
+          path: build/Tests.xcresult
+          retention-days: 7
+          if-no-files-found: ignore
+  signed:
+    if: github.event_name == 'workflow_dispatch' && inputs.sign && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - name: Install signing material
+        env:
+          BUILD_CERTIFICATE_BASE64: ${{ secrets.BUILD_CERTIFICATE_BASE64 }}
+          BUILD_PROVISION_PROFILE_BASE64: ${{ secrets.BUILD_PROVISION_PROFILE_BASE64 }}
+          P12_PASSWORD: ${{ secrets.P12_PASSWORD }}
+          BUNDLE_ID: ${{ vars.BUNDLE_ID }}
+        run: bash scripts/install-signing.sh
+      - name: Build signed IPA
+        run: bash scripts/sign-ipa.sh
+      - name: Upload signed IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: HeadphoneAI-signed-${{ github.run_number }}
+          path: |
+            build/signed/*.ipa
+            docs/INSTALL.md
+          retention-days: 7
+          if-no-files-found: error
+      - name: Clean signing material
+        if: always()
+        run: bash scripts/cleanup-signing.sh

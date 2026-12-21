@@ -132,4 +132,3 @@ Một cách kích hoạt được kiểm chứng với tai nghe thực tế trê
 - Model Gemini thực tế tài khoản API được truy cập và schema chính thức tại thời điểm viết mã.
 
 Các điểm trên là hạng mục kiểm chứng cụ thể. Chúng không được coi là tính năng đã hoạt động khi chỉ hoàn thành mã nguồn hoặc CI.
-
