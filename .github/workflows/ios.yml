@@ -17,7 +17,7 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
       - name: Install XcodeGen
         run: brew install xcodegen
       - name: Validate shell scripts
@@ -27,7 +27,7 @@ jobs:
       - name: Build unsigned IPA
         run: bash scripts/package-unsigned.sh
       - name: Upload unsigned IPA
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: HeadphoneAI-unsigned-${{ github.run_number }}
           path: |
@@ -37,7 +37,7 @@ jobs:
           if-no-files-found: error
       - name: Upload test results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: test-results-${{ github.run_number }}
           path: build/Tests.xcresult
@@ -49,7 +49,7 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
       - run: brew install xcodegen
       - run: xcodegen generate
       - name: Install signing material
@@ -62,7 +62,7 @@ jobs:
       - name: Build signed IPA
         run: bash scripts/sign-ipa.sh
       - name: Upload signed IPA
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: HeadphoneAI-signed-${{ github.run_number }}
           path: |

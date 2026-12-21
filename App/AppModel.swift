@@ -214,7 +214,10 @@ final class AppModel: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
     }
     func clearEvents() { events.removeAll() }
     private func refreshRoute() { route = "Mic · \(audio.inputName)\nNghe · \(audio.outputName)" }
-    @objc private func routeChanged(_ notification: Notification) {
+    @objc nonisolated private func routeChanged(_ notification: Notification) {
+        Task { @MainActor [weak self] in self?.handleRouteChange() }
+    }
+    private func handleRouteChange() {
         refreshRoute()
         signals.resetVolume()
         guard active else { return }
@@ -223,17 +226,19 @@ final class AppModel: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
             message = "Đường tai nghe đã ngắt. Phiên dừng để tránh dùng mic hoặc loa iPhone."
         }
     }
-    @objc private func interrupted(_ notification: Notification) {
-        guard active || preparing else { return }
-        if let raw = notification.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
-           AVAudioSession.InterruptionType(rawValue: raw) == .began {
-            stop()
-            message = "Âm thanh bị gián đoạn. Bật lại phiên khi sẵn sàng."
+    @objc nonisolated private func interrupted(_ notification: Notification) {
+        let began = (notification.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt) == AVAudioSession.InterruptionType.began.rawValue
+        Task { @MainActor [weak self] in
+            guard let self, began, self.active || self.preparing else { return }
+            self.stop()
+            self.message = "Âm thanh bị gián đoạn. Bật lại phiên khi sẵn sàng."
         }
     }
-    @objc private func mediaReset(_ notification: Notification) {
-        stop()
-        message = "Dịch vụ âm thanh iOS đã khởi động lại. Hãy đóng và mở lại app."
+    @objc nonisolated private func mediaReset(_ notification: Notification) {
+        Task { @MainActor [weak self] in
+            self?.stop()
+            self?.message = "Dịch vụ âm thanh iOS đã khởi động lại. Hãy đóng và mở lại app."
+        }
     }
     nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
         Task { @MainActor [weak self] in
