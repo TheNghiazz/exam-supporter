@@ -13,3 +13,4 @@ with zipfile.ZipFile('build/HeadphoneAI-unsigned.ipa') as z:
     assert 'Payload/HeadphoneAI.app/HeadphoneAI' in z.namelist()
 print('Unsigned IPA structure validated. Requires signing before installation.')
 PY
+python3 scripts/validate-ipa.py build/HeadphoneAI-unsigned.ipa

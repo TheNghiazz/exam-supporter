@@ -18,10 +18,10 @@ targets:
     sources:
       - path: App
         excludes: [Info.plist]
-    info:
-      path: App/Info.plist
     settings:
       base:
+        INFOPLIST_FILE: App/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
         PRODUCT_BUNDLE_IDENTIFIER: vn.personal.headphoneai
         TARGETED_DEVICE_FAMILY: '1'
         SUPPORTS_MACCATALYST: NO
