@@ -59,7 +59,7 @@ Files are `.github/workflows/ios.yml`, `scripts/{ci-test.sh,package-unsigned.sh,
 - [ ] Every push runs tests and emits a clearly labelled unsigned IPA for subsequent external signing.
 - [ ] Manual signed builds read P12 and provisioning profile from repository secrets. Derive exact team and app ID from the profile, validate expiry and distribution method, install in temporary keychain, and clean up always.
 - [ ] Test profile metadata parsing against synthetic plist fixtures without real credentials.
-- [ ] Run `python -m unittest discover -s tests -v`, shell syntax checks on CI, `swift test`, simulator tests, simulator build and unsigned device packaging.
+- [ ] Run `python -m unittest discover -s PythonTests -v`, shell syntax checks on CI, `swift test`, simulator tests, simulator build and unsigned device packaging.
 - [ ] Push completed work to main after successful branch checks, verify final workflow status and link artifacts. Report any missing signing secrets and untested hardware behavior.
 
 ## Sources verified before implementation

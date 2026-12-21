@@ -35,7 +35,7 @@ Workflow cũng có tùy chọn ký trực tiếp bằng GitHub Secrets. Xem [hư
 
 Trên Mac có Xcode và XcodeGen, chạy `swift test`, `xcodegen generate`, rồi mở `HeadphoneAI.xcodeproj`. Trên Windows có thể sửa mã và dùng GitHub Actions để biên dịch iOS. Không cần thư viện iOS bên thứ ba.
 
-Kiểm thử Python cho metadata chứng chỉ chạy bằng `python -m unittest discover -s tests -v`.
+Kiểm thử Python cho metadata chứng chỉ chạy bằng `python -m unittest discover -s PythonTests -v`.
 
 ## Tài liệu API và ký
 
